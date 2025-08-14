@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0e6ff;
+            overflow: hidden;
+        }
+
+        .card-container {
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 350px;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease-in-out;
+            position: relative;
+            border: 3px solid #ffd700;
+        }
+
+        .card:hover {
+            transform: rotateY(15deg);
+        }
+
+        .title {
+            font-size: 2.5em;
+            color: #ff69b4;
+            font-family: 'Georgia', serif;
+            margin-bottom: 10px;
+        }
+
+        .blessings {
+            margin: 20px 0;
+            line-height: 1.6;
+            color: #333;
+            font-style: italic;
+        }
+
+        .signature {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #8a2be2;
+            margin-top: 10px;
+        }
+
+        /* Cake Animation Styles */
+        .cake-container {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .cake {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cake-base {
+            width: 150px;
+            height: 50px;
+            background-color: #f7a072;
+            border-radius: 5px;
+        }
+        
+        .frosting {
+            width: 160px;
+            height: 15px;
+            background-color: #ffb6c1;
+            border-radius: 5px;
+            position: absolute;
+            top: -10px;
+            left: -5px;
+        }
+
+        .candle-container {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .candle {
+            width: 8px;
+            height: 25px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 2px;
+            position: relative;
+            transform-origin: bottom;
+            animation: wobble 2s ease-in-out infinite;
+        }
+
+        .flame {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background-color: #ffcc00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 5px #ffeb3b, 0 0 20px 8px #ffeb3b;
+            animation: flicker 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-2px) rotate(2deg); }
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scaleY(1); }
+            50% { transform: translateX(-50%) scaleY(0.9); opacity: 0.8; }
+        }
+
+        /* Confetti styles */
+        #confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffcc00;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(calc(100vh + 100px)) rotate(720deg); opacity: 0; }
+        }
+
+        /* Image area styles */
+        .image-area {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .image-area img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <h1 class="title">Happy Birthday!<br> phopo</h1>
+
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="frosting"></div>
+                    <div class="cake-base"></div>
+                    <div class="candle-container">
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                        <div class="candle"><div class="flame"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blessings">
+                <p>To my wonderful phopo,</p>
+                <p>May Allah bless you with a long, healthy, and happy life, filled with joy, prosperity, and success. You are a true blessing in our lives.</p>
+                <p>Wishing you a year ahead full of peace and incredible memories!</p>
+            </div>
+            
+            <div class="image-area">
+                <p>With love,</p>
+                <p>Your Nephew</p>
+              
+            </div>
+            
+            <div id="confetti-container"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const confettiContainer = document.getElementById('confetti-container');
+
+            function createConfetti() {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+
+                const colors = ['#ff69b4', '#ffd700', '#8a2be2', '#00ced1', '#ff4500'];
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.left = `${Math.random() * 100}%`;
+
+                const animationDuration = Math.random() * 3 + 2;
+                confetti.style.animationDuration = `${animationDuration}s`;
+                confetti.style.animationDelay = `-${Math.random() * 5}s`;
+
+                confettiContainer.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, animationDuration * 1000);
+            }
+
+            setInterval(createConfetti, 100);
+
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+        });
+    </script>
+</body>
+</html>
